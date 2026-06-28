@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astrion Top Up Store - MLBB</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+color:white;
+background:
+linear-gradient(rgba(0,0,0,0.75),rgba(0,0,0,0.75)),
+url('999.png');
+background-size:cover;
+background-position:center;
+background-attachment:fixed;
+}
+
+.contenedor{
+width:95%;
+max-width:1000px;
+margin:auto;
+padding:20px;
+}
+
+.logo{
+text-align:center;
+}
+
+.logo img{
+width:100%;
+max-width:400px;
+}
+
+.titulo{
+text-align:center;
+margin-bottom:20px;
+}
+
+.seccion{
+background:rgba(20,20,30,0.85);
+border:2px solid #8a2be2;
+border-radius:15px;
+padding:15px;
+margin-bottom:15px;
+}
+
+input{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#1d1d2e;
+color:white;
+margin-top:10px;
+box-sizing:border-box;
+}
+
+.productos{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:10px;
+}
+
+.producto{
+background:rgba(40,40,60,0.85);
+padding:12px;
+border-radius:12px;
+cursor:pointer;
+border:2px solid transparent;
+transition:0.2s;
+text-align:center;
+}
+
+.producto:hover{
+border-color:#00ffff;
+}
+
+.producto.activo{
+border-color:#00ffff;
+box-shadow:0 0 10px #00ffff;
+}
+
+/* CARRITO */
+.carrito{
+position:fixed;
+top:20%;
+right:10px;
+width:230px;
+background:rgba(0,0,0,0.55);
+backdrop-filter:blur(6px);
+border:1px solid rgba(255,255,255,0.2);
+border-radius:15px;
+padding:12px;
+font-size:13px;
+}
+
+.total{
+font-size:16px;
+color:#00ffff;
+margin-bottom:10px;
+}
+
+.btn{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:10px;
+background:#00d26a;
+color:white;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="contenedor">
+
+<div class="logo">
+<img src="logo1.png">
+</div>
+
+<div class="titulo">
+<h1>🔥 Mobile Legends: Bang Bang</h1>
+<p>Astrion Top Up Store</p>
+</div>
+
+<!-- ID -->
+<div class="seccion">
+<h3>🆔 ID del jugador</h3>
+<input type="number" id="id" placeholder="Ingresa tu ID">
+</div>
+
+<!-- SERVER -->
+<div class="seccion">
+<h3>🌐 Servidor</h3>
+<input type="number" id="server" placeholder="Servidor (4-5 dígitos)">
+</div>
+
+<!-- DIAMANTES -->
+<div class="seccion">
+<h3>💎 Diamantes</h3>
+
+<div class="productos">
+
+<div class="producto" onclick="toggle(this,'11 Diamantes',2.8)">11 💎 → 2.8 Bs</div>
+<div class="producto" onclick="toggle(this,'22 Diamantes',4.9)">22 💎 → 4.9 Bs</div>
+<div class="producto" onclick="toggle(this,'86 Diamantes',14.7)">86 💎 → 14.7 Bs</div>
+<div class="producto" onclick="toggle(this,'172 Diamantes',28)">172 💎 → 28 Bs</div>
+<div class="producto" onclick="toggle(this,'257 Diamantes',39)">257 💎 → 39 Bs</div>
+<div class="producto" onclick="toggle(this,'706 Diamantes',105)">706 💎 → 105 Bs</div>
+<div class="producto" onclick="toggle(this,'2195 Diamantes',320)">2195 💎 → 320 Bs</div>
+<div class="producto" onclick="toggle(this,'3688 Diamantes',540)">3688 💎 → 540 Bs</div>
+
+</div>
+</div>
+
+<!-- EVENTOS -->
+<div class="seccion">
+<h3>⚡ Eventos</h3>
+
+<div class="productos">
+
+<div class="producto" onclick="toggle(this,'Evento 50',10)">50 → 10 Bs</div>
+<div class="producto" onclick="toggle(this,'Evento 150',28)">150 → 28 Bs</div>
+<div class="producto" onclick="toggle(this,'Evento 250',43)">250 → 43 Bs</div>
+<div class="producto" onclick="toggle(this,'Evento 500',85)">500 → 85 Bs</div>
+
+</div>
+</div>
+
+<!-- PASES -->
+<div class="seccion">
+<h3>🎟️ Pases</h3>
+
+<div class="productos">
+
+<div class="producto" onclick="toggle(this,'Pase Semanal',9.3)">Semanal Élite → 9.3 Bs</div>
+<div class="producto" onclick="toggle(this,'Pase Mensual',45)">Mensual Épico → 45 Bs</div>
+<div class="producto" onclick="toggle(this,'Pase Crepúsculo',90)">Crepúsculo → 90 Bs</div>
+
+</div>
+</div>
+
+</div>
+
+<!-- CARRITO -->
+<div class="carrito">
+
+<div class="total" id="total">Total: 0 Bs</div>
+<div id="lista">Vacío</div>
+
+<button class="btn" onclick="comprar()">COMPRAR</button>
+
+</div>
+
+<script>
+
+let carrito = [];
+
+function toggle(el, nombre, precio){
+
+let i = carrito.findIndex(p => p.nombre === nombre);
+
+if(i >= 0){
+carrito.splice(i,1);
+el.classList.remove("activo");
+}else{
+carrito.push({nombre, precio});
+el.classList.add("activo");
+}
+
+actualizar();
+}
+
+function actualizar(){
+
+let total = 0;
+let texto = "";
+
+carrito.forEach(p=>{
+total += p.precio;
+texto += "• " + p.nombre + " - " + p.precio + " Bs\n";
+});
+
+document.getElementById("total").innerText = "Total: " + total + " Bs";
+document.getElementById("lista").innerText = carrito.length ? texto : "Vacío";
+}
+
+function comprar(){
+
+let id = document.getElementById("id").value;
+let server = document.getElementById("server").value;
+
+if(!id){
+alert("Ingresa tu ID");
+return;
+}
+
+if(server.length < 4 || server.length > 5){
+alert("El servidor debe tener 4 a 5 dígitos");
+return;
+}
+
+if(carrito.length === 0){
+alert("Selecciona productos");
+return;
+}
+
+let lista = "";
+let total = 0;
+
+carrito.forEach(p=>{
+lista += "• " + p.nombre + " - " + p.precio + " Bs\n";
+total += p.precio;
+});
+
+let mensaje =
+`🔥 Astrion Top Up Store 🔥
+📦Quiero realizar una recarga🔥
+🎮 Mobile Legends🔥
+🆔 ID: ${id}
+🌐 Servidor: ${server}
+
+🛒 Pedido:
+${lista}
+
+💰 Total: ${total} Bs`;
+
+let url = "https://wa.me/59173037447?text=" + encodeURIComponent(mensaje);
+
+window.open(url,"_blank");
+}
+
+</script>
+
+</body>
+</html>
